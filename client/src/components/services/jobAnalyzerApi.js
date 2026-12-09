@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://ai-job-analyzer-api.vercel.app/api";
 
 async function analyzeJob(jobDescription) {
   let response;
