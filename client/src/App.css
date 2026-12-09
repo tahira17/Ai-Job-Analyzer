@@ -1,0 +1,923 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* ========================================
+   1. DESIGN TOKENS & GLOBAL
+======================================== */
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #24263a;
+  background: #f7f8fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --primary: #7565e8;
+  --primary-dark: #6252d2;
+  --primary-light: #f1efff;
+
+  --text: #24263a;
+  --text-secondary: #62667a;
+  --muted: #85899b;
+
+  --border: #e8e9f0;
+  --surface: #ffffff;
+  --background: #f7f8fc;
+
+  --radius: 16px;
+  --shadow: 0 5px 24px rgba(35, 37, 66, 0.045);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--background);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text);
+  font-family: "Manrope", sans-serif;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(117, 101, 232, 0.25);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ========================================
+   2. NAVIGATION
+======================================== */
+
+.navbar {
+  height: 76px;
+  padding: 0 max(40px, calc((100% - 1760px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Manrope", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.brand span:last-child {
+  color: var(--primary);
+}
+
+.brand-icon {
+  color: var(--primary);
+  font-size: 27px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  color: #777b8e;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a {
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* ========================================
+   3. PAGE LAYOUT
+======================================== */
+
+.main-content {
+  width: calc(100% - 80px);
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: 55px 0 80px;
+}
+
+.analyzer-page {
+  width: 100%;
+}
+
+.page-heading {
+  max-width: 850px;
+  margin: 0 0 42px;
+  text-align: left;
+}
+
+.eyebrow {
+  margin-bottom: 14px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.page-heading h1 {
+  max-width: 800px;
+  margin: 0;
+  font-size: clamp(38px, 3.2vw, 54px);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -1.8px;
+}
+
+.page-heading > p:last-child {
+  max-width: 700px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   4. MAIN WORKSPACE
+======================================== */
+
+.analyzer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.panel {
+  min-width: 0;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.panel-heading h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.4;
+}
+
+/* ========================================
+   5. STEP INDICATOR
+======================================== */
+
+.step-number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e5e0ff;
+  border-radius: 12px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* ========================================
+   6. JOB DESCRIPTION FORM
+======================================== */
+
+.panel label {
+  display: block;
+  margin-bottom: 12px;
+  color: #414459;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.panel textarea {
+  display: block;
+  width: 100%;
+  min-height: 390px;
+  padding: 20px;
+  border: 1px solid #e2e3ec;
+  border-radius: 11px;
+  outline: none;
+  background: #fbfbfd;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.8;
+  resize: vertical;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.panel textarea:focus {
+  border-color: #9b8ff0;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(117, 101, 232, 0.09);
+}
+
+.panel textarea::placeholder {
+  color: #a5a7b5;
+}
+
+.input-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 13px 0 22px;
+  color: #999cac;
+  font-size: 13px;
+}
+
+.text-button {
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.text-button:hover {
+  color: var(--primary-dark);
+}
+
+.primary-button {
+  display: block;
+  width: 100%;
+  padding: 16px 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--primary-dark);
+  box-shadow: 0 5px 14px rgba(117, 101, 232, 0.2);
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.form-tip {
+  margin: 17px 0 0;
+  color: #999cac;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   7. RESULTS PANEL
+======================================== */
+
+.results-panel {
+  min-width: 0;
+  min-height: 560px;
+}
+
+.results-subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.analysis-status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #edf8f1;
+  color: #278653;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.analysis-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Overview */
+
+.result-overview {
+  padding: 22px;
+  border: 1px solid #e9e6ff;
+  border-radius: 12px;
+  background: #faf9ff;
+}
+
+.result-label {
+  margin-bottom: 10px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.result-overview p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* Results grid */
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.result-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.result-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.result-card-heading h3,
+.questions-toggle h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.result-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.required-dot {
+  background: var(--primary);
+}
+
+.preferred-dot {
+  background: #45a995;
+}
+
+/* Skills */
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 11px;
+  border-radius: 7px;
+  background: #f1efff;
+  color: #6855dc;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.preferred-badge {
+  background: #edf7f5;
+  color: #328d7c;
+}
+
+/* Responsibilities and qualifications */
+
+.result-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.result-list li {
+  margin-bottom: 10px;
+  padding-left: 3px;
+  color: #777b8e;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.result-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* ========================================
+   8. INTERVIEW QUESTIONS
+======================================== */
+
+.questions-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.questions-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 20px;
+  border: none;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.questions-toggle p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.questions-arrow {
+  flex-shrink: 0;
+  color: var(--primary);
+  font-size: 22px;
+  transition: transform 0.2s ease;
+}
+
+.questions-arrow.open {
+  transform: rotate(180deg);
+}
+
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.question-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.question-number {
+  flex-shrink: 0;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* ========================================
+   9. EMPTY, LOADING AND ERROR STATES
+======================================== */
+
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 20px;
+  border-radius: 19px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 32px;
+}
+
+.results-message,
+.empty-state {
+  display: flex;
+  min-height: 400px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  text-align: center;
+}
+
+.results-message h3,
+.empty-state h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.results-message p,
+.empty-state p {
+  max-width: 360px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Circular loading indicator */
+
+.loading-content {
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.progress-circle {
+  --progress: 0%;
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--primary) var(--progress),
+    #eeedf6 var(--progress)
+  );
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.progress-circle::before {
+  content: "";
+  position: absolute;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.progress-circle span {
+  position: relative;
+  z-index: 1;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.loading-content h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.loading-message {
+  min-height: 24px;
+  margin: 0;
+  color: var(--text-secondary);
+  text-align: center;
+  font-size: 15px;
+}
+
+.loading-sparkle {
+  margin-right: 8px;
+  color: var(--primary);
+}
+
+.loading-spinner {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 20px;
+  border: 3px solid #e9e6ff;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   10. DESKTOP WORKSPACE
+======================================== */
+
+@media (min-width: 901px) and (min-height: 600px) {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  .app {
+    height: 100dvh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .navbar {
+    flex: 0 0 76px;
+  }
+
+  .main-content {
+    width: 100%;
+    max-width: none;
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 24px clamp(24px, 3vw, 56px);
+    overflow: hidden;
+  }
+
+  .analyzer-page {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-heading {
+    max-width: none;
+    flex-shrink: 0;
+    margin-bottom: 20px;
+  }
+
+  .page-heading h1 {
+    font-size: clamp(32px, 2.5vw, 46px);
+  }
+
+  .analyzer-grid {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 20px;
+    align-items: stretch;
+    overflow: visible;
+  }
+
+  /* Input panel: no internal scrollbar or clipping */
+  .analyzer-grid > .panel:first-child {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  /* Results panel can scroll independently when results are long */
+  .results-panel {
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  /* Make the input fit the available desktop height */
+  .analyzer-grid > .panel:first-child textarea {
+    height: clamp(150px, calc(100dvh - 650px), 300px);
+    min-height: 150px;
+    max-height: 300px;
+    resize: none;
+    overflow-y: auto;
+  }
+}
+
+/* ========================================
+   11. TABLET
+======================================== */
+
+@media (max-width: 900px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .main-content {
+    width: calc(100% - 48px);
+    max-width: 1760px;
+    margin: 0 auto;
+    padding: 40px 0 60px;
+  }
+
+  .analyzer-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .panel {
+    padding: 26px;
+  }
+
+  .panel textarea {
+    min-height: 320px;
+  }
+
+  .results-panel {
+    min-height: 450px;
+  }
+}
+
+/* ========================================
+   12. MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .navbar {
+    height: 66px;
+    padding: 0 20px;
+  }
+
+  .brand {
+    gap: 7px;
+    font-size: 18px;
+  }
+
+  .brand-icon {
+    font-size: 23px;
+  }
+
+  .nav-links {
+    gap: 14px;
+    font-size: 12px;
+  }
+
+  .main-content {
+    width: calc(100% - 32px);
+    padding: 38px 0 60px;
+  }
+
+  .page-heading {
+    margin-bottom: 30px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+  }
+
+  .page-heading h1 {
+    font-size: clamp(32px, 8vw, 42px);
+    letter-spacing: -1.2px;
+  }
+
+  .page-heading > p:last-child {
+    margin-top: 14px;
+    font-size: 14px;
+  }
+
+  .panel {
+    padding: 22px;
+    border-radius: 13px;
+  }
+
+  .panel-heading {
+    margin-bottom: 24px;
+  }
+
+  .panel-heading h2 {
+    font-size: 21px;
+  }
+
+  .panel textarea {
+    min-height: 260px;
+    padding: 15px;
+    font-size: 14px;
+    resize: vertical;
+    overflow-y: auto;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-card {
+    padding: 18px;
+  }
+
+  .result-overview {
+    padding: 18px;
+  }
+
+  .results-message,
+  .empty-state {
+    min-height: 300px;
+    padding: 20px;
+  }
+
+  .loading-content {
+    min-height: 300px;
+  }
+}
+
+/* ========================================
+   13. SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+  .navbar {
+    padding: 0 14px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .nav-links {
+    gap: 9px;
+    font-size: 11px;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  .panel-heading h2 {
+    font-size: 19px;
+  }
+}
+
+/* ========================================
+   14. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
